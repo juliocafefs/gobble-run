@@ -52,13 +52,20 @@ function statsPanel(ctx, state, best, top = 428) {
 /** Title: the farm at sunset, the turkey limbering up, the farmer watching. */
 export function drawTitle(ctx, time, best) {
   drawScenery(ctx, time * 55, time);
-  // The farmer lurks at the left edge; the turkey poses centre stage.
+  // The farmer lurks at the left edge with his net; the turkey is the hero
+  // of the poster, drawn large on the open track to the right, clear of the
+  // controls card above and the start pill below.
   drawFarmer(ctx, 96, GROUND_Y, { runPhase: time * 4, lunge: 0.25 + Math.sin(time * 1.4) * 0.1 });
   const bob = Math.sin(time * 2.2) * 3;
-  drawTurkey(ctx, 428, GROUND_Y + bob, {
+  ctx.save();
+  ctx.translate(1006, GROUND_Y);
+  ctx.scale(1.32, 1.32);
+  ctx.translate(-1006, -GROUND_Y);
+  drawTurkey(ctx, 1006, GROUND_Y + bob, {
     runPhase: time * 9, airborne: false, flapping: false, ducking: false,
     squash: 1, flapPhase: 0, blink: Math.sin(time * 0.7) > 0.985, hurt: false,
   });
+  ctx.restore();
 
   // Title lettering with a long sunset shadow.
   text(ctx, 'GOBBLE RUN', VIEW.width / 2 + 5, 185 + 5, 96, 'rgba(60, 16, 4, 0.55)');
@@ -117,7 +124,9 @@ export function drawCaught(ctx, state, best, time) {
   ctx.beginPath();
   ctx.arc(262, 152, 21, 0, Math.PI * 2);
   ctx.fill();
-  const lamp = ctx.createRadialGradient(760, 250, 30, 760, 250, 430);
+  // The lamp hangs centred over the table, high enough that its shade
+  // clears the headline and its pool of light falls on the cloche.
+  const lamp = ctx.createRadialGradient(640, 300, 30, 640, 300, 470);
   lamp.addColorStop(0, 'rgba(255, 190, 90, 0.34)');
   lamp.addColorStop(1, 'rgba(255, 190, 90, 0)');
   ctx.fillStyle = lamp;
@@ -125,20 +134,20 @@ export function drawCaught(ctx, state, best, time) {
   ctx.strokeStyle = '#0f0a08';
   ctx.lineWidth = 5;
   ctx.beginPath();
-  ctx.moveTo(760, 0);
-  ctx.lineTo(760, 92);
+  ctx.moveTo(640, 0);
+  ctx.lineTo(640, 54);
   ctx.stroke();
   ctx.fillStyle = '#51331c';
   ctx.beginPath();
-  ctx.moveTo(716, 128);
-  ctx.lineTo(804, 128);
-  ctx.lineTo(782, 90);
-  ctx.lineTo(738, 90);
+  ctx.moveTo(598, 88);
+  ctx.lineTo(682, 88);
+  ctx.lineTo(660, 54);
+  ctx.lineTo(620, 54);
   ctx.closePath();
   ctx.fill();
   ctx.fillStyle = '#ffd98a';
   ctx.beginPath();
-  ctx.arc(760, 128, 9, 0, Math.PI * 2);
+  ctx.arc(640, 88, 8, 0, Math.PI * 2);
   ctx.fill();
 
   // The table and its cloth.
@@ -248,18 +257,67 @@ export function drawEscaped(ctx, state, best, time) {
     ctx.arc(fx, fy, 3.6, 0, Math.PI * 2);
     ctx.fill();
   }
-  // The open gate, far behind on the left.
+  // The Freedom Gate, standing open behind on the left: a worn path leads
+  // through it, the name board hangs under the top beam, and the gate door
+  // itself is swung wide on the left post's hinges.
+  ctx.fillStyle = 'rgba(216, 190, 132, 0.45)';
+  ctx.beginPath();
+  ctx.moveTo(122, 556);
+  ctx.lineTo(254, 556);
+  ctx.lineTo(336, 668);
+  ctx.lineTo(92, 668);
+  ctx.closePath();
+  ctx.fill();
+  // Posts with pointed caps.
   ctx.fillStyle = '#5d4020';
-  ctx.fillRect(90, 420, 13, 130);
-  ctx.fillRect(240, 420, 13, 130);
-  ctx.save();
-  ctx.translate(103, 428);
-  ctx.rotate(-0.5);
+  ctx.fillRect(92, 408, 16, 152);
+  ctx.fillRect(268, 408, 16, 152);
+  ctx.fillStyle = '#4a3319';
+  for (const px of [92, 268]) {
+    ctx.beginPath();
+    ctx.moveTo(px - 3, 408);
+    ctx.lineTo(px + 8, 389);
+    ctx.lineTo(px + 19, 408);
+    ctx.closePath();
+    ctx.fill();
+  }
+  // Top beam, and the name board hung beneath it between the posts.
+  ctx.fillStyle = '#6e4a24';
+  ctx.fillRect(84, 396, 208, 13);
   ctx.fillStyle = '#7c5227';
-  ctx.fillRect(0, 0, 130, 10);
-  ctx.fillRect(0, 34, 130, 10);
-  ctx.restore();
-  text(ctx, 'FREEDOM', 172, 402, 19, '#7a2d12');
+  ctx.beginPath();
+  ctx.roundRect(116, 416, 144, 34, 5);
+  ctx.fill();
+  ctx.strokeStyle = '#4a3319';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  text(ctx, 'FREEDOM GATE', 188, 439, 15.5, '#ffe9bd', 'center', 'Verdana, sans-serif');
+  // The door, swung open flat against the farm side of the left post: two
+  // rails, three slats and a diagonal brace, sloping as it hangs.
+  ctx.strokeStyle = '#7c5227';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = 9;
+  ctx.beginPath();
+  ctx.moveTo(106, 452);
+  ctx.lineTo(12, 468);
+  ctx.moveTo(106, 524);
+  ctx.lineTo(12, 540);
+  ctx.stroke();
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.moveTo(82, 456);
+  ctx.lineTo(82, 528);
+  ctx.moveTo(56, 460);
+  ctx.lineTo(56, 532);
+  ctx.moveTo(30, 464);
+  ctx.lineTo(30, 536);
+  ctx.moveTo(102, 518);
+  ctx.lineTo(18, 474);
+  ctx.stroke();
+  // Hinge straps tying the door to the post.
+  ctx.fillStyle = '#33383c';
+  ctx.fillRect(100, 447, 15, 7);
+  ctx.fillRect(100, 519, 15, 7);
 
   // The turkey, strutting in the open with its tail high.
   const bob = Math.abs(Math.sin(time * 5)) * 4;

@@ -63,11 +63,14 @@ export function stageShot(name, world) {
   }
   if (name === 'knife') {
     const state = baseScene(world, 642, 8970, 2, 0.6);
-    state.time = 0; // the staged knife hangs at the bottom of its swing
+    state.time = 0; // phase 0.71 catches the knife mid-swing (angle ≈ 0.30)
     state.turkey.ducking = true;
     state.turkey.runPhase = 3.1;
-    state.obstacles.push(place(state, { kind: OB_KNIFE, phase: 0, swingSpeed: 1.3 }, 452));
-    state.obstacles.push(place(state, { kind: OB_HAY, phase: 0, swingSpeed: 1.3 }, 168));
+    // The pivot sits left so the swung blade (which leans back as it hangs)
+    // ends over the ducking turkey's back — clear of the tail fan behind and
+    // the head in front, with daylight between the blade's tip and the feathers.
+    state.obstacles.push(place(state, { kind: OB_KNIFE, phase: 0.71, swingSpeed: 1.3 }, 302));
+    state.obstacles.push(place(state, { kind: OB_HAY, phase: 0, swingSpeed: 1.3 }, 905));
     state.obstacles.push(place(state, { kind: OB_OVEN, phase: 0, swingSpeed: 1.3 }, 1130));
     state.pickups.push(place(state, { kind: PK_CORN, y: GROUND_Y - 56, taken: false }, 716));
     state.pickups.push(place(state, { kind: PK_CORN, y: GROUND_Y - 56, taken: false }, 782));
